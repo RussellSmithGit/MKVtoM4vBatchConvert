@@ -1,0 +1,15 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+
+# Rider / VS
+.vs/
+.idea/
+
+# Local test artifacts
+_testsrc/
+_testdst/
+_harness/
