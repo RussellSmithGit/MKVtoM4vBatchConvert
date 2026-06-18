@@ -337,7 +337,19 @@ public sealed class Converter
     {
         var lines = buffer.ToString()
             .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return lines.Length == 0 ? "ffmpeg failed." : lines[^1];
+
+        // Walk back to the last meaningful diagnostic, skipping the generic
+        // trailing "Conversion failed!" summary ffmpeg prints after the real
+        // error line.
+        for (var i = lines.Length - 1; i >= 0; i--)
+        {
+            if (!string.Equals(lines[i], "Conversion failed!", StringComparison.OrdinalIgnoreCase))
+            {
+                return lines[i];
+            }
+        }
+
+        return "ffmpeg failed.";
     }
 
     private static async Task<(int exitCode, string stdout, string stderr)> RunProcessAsync(

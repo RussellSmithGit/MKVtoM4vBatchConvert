@@ -28,7 +28,11 @@ public static class MkvScanner
         {
             var relative = Path.GetRelativePath(sourceRoot, file);
             var relativeM4v = Path.ChangeExtension(relative, ".m4v");
-            var destination = Path.Combine(destinationRoot, relativeM4v);
+
+            // Sanitize so characters/names that are illegal on Windows (which
+            // ffmpeg reports only as "Invalid argument") don't break the write.
+            var safeRelativeM4v = PathSanitizer.SanitizeRelativePath(relativeM4v);
+            var destination = Path.Combine(destinationRoot, safeRelativeM4v);
 
             var job = new ConversionJob(file, relative)
             {
